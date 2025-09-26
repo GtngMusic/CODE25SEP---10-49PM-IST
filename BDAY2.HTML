@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Gift for Mishti</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/EasePack.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomWiggle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  background-color: #ED839A;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.svg-wrapper {
+  height: 100vh;
+}
+
+.svg-wrapper svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  margin: auto;
+}
+
+@media only screen and (max-width: 47.98em) {
+  .svg-wrapper svg {
+    max-width: 100%;
+  }
+}
+
+g.surprise-gift {
+  filter: url('#product-dropshadow');
+}
+
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FF9F43;
+  z-index: -1;
+  opacity: 0;
+}
+
+.bg.gift-open {
+  animation: fadeOut 3.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 3D card for Mishti */
+#popup-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateY(0deg) scale(0);
+  width: 300px;
+  background: linear-gradient(145deg, #ffe6f0, #ffb6c1);
+  padding: 25px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  z-index: 10;
+  text-align: center;
+  font-size: 18px;
+  color: #333;
+  transform-style: preserve-3d;
+}
+
+#popup-card h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #e44670;
+}
+
+#popup-card p {
+  margin: 5px 0;
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<section class="svg-wrapper">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute;">
+  <filter id="product-dropshadow">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0" />
+    <feOffset dx="3" dy="3" />
+    <feComponentTransfer>
+      <feFuncA type="linear" slope="0.09"/>
+    </feComponentTransfer>
+    <feMerge> 
+      <feMergeNode/>
+      <feMergeNode in="SourceGraphic"/> 
+    </feMerge>
+  </filter>
+</svg>
+
+<svg width="120" height="120" viewBox="0 0 120 120" preserveAspectRatio="xMinYMin meet">
+  <g class="surprise-gift drop-shadow" data-origin="50% 100%">
+    <g class="box">
+      <path fill="#fdf9ec" d="M94 88.1 Q94 92.1 90 92.1 L29 92.1 Q25 92.1 25 88.1 L25 53.1 94 53.1 94 88.1"/>
+      <path fill="#333333" d="M95 53.1 L95 87.1 Q95 93.1 89 93.1 L30 93.1 Q24 93.1 24 87.1 L24 53.1 26 53.1 26 87.1 Q26 91.1 30 91.1 L89 91.1 Q93 91.1 93 87.1 L93 53.1 95 53.1"/>
+      <rect fill="#333333" x="24" y="51.5" width="71" height="2"></rect>
+      <path fill="#e44670" d="M41.4 72.8 Q41.4 65.3 46.7 60 52 54.7 59.5 54.7 67 54.7 72.25 60 77.6 65.3 77.6 72.8 77.6 80.3 72.25 85.55 67 90.9 59.5 90.9 52 90.9 46.7 85.55 41.4 80.3 41.4 72.8"/>
+    </g>
+    <path class="bottom-shadow" fill="#000000" fill-opacity="0.2" d="M93 87.1 Q93 91.1 89 91.1 L30 91.1 Q26 91.1 26 87.1 L26 84.8 Q26.05 86 26.45 86.85 27.35 88.6 30 88.6 L89 88.6 Q91.65 88.6 92.55 86.85 92.95 86 93 84.8 L93 87.1"/>
+    <path class="lid-cast-shadow" data-origin="50% 0%" fill="#000000" fill-opacity="0.2" d="M93 61.1 Q60.45 53.75 26 61.1 L26 53.1 93 53.1 93 61.1"/>
+    <g class="lid" data-origin="50% 100%">
+      <path fill="#fdf9ec" d="M95 38.1 Q99 38.1 99 42.1 L99 53.1 20 53.1 20 42.1 Q20 38.1 24 38.1 L95 38.1"/>
+    </g>
+    <g class="confetti" style="opacity: 0;">
+      <rect fill="#2ecc71" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#3498db" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#9b59b4" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#f1c40f" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#e67e22" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#e74c3c" x="24" y="51" width="10" height="6"></rect>
+      <rect fill="#f368e0" x="24" y="51" width="10" height="6"></rect>
+    </g>
+  </g>
+</svg>
+</section>
+
+<!-- 3D popup card -->
+<div id="popup-card">
+  <h2>For Mishti ❤️</h2>
+  <p>Aka potato/panda 🥔</p>
+
+  <p>You are smart, kind, and amazing!</p>
+
+  <p>Your smile brightens up my day 🌸</p>
+
+  <p>Never forget how special you are ✨</p>
+
+  <p>Type in my DM ILIKEPOTATOES to claim a gift 🥔🌸
+</div>
+
+<script>
+gsap.registerPlugin(CustomEase, EasePack, CustomWiggle);
+
+jQuery(function($){
+  $('.svg-wrapper [data-origin]').each(function(){
+    var tOrig = $(this).attr('data-origin');
+    if(tOrig){ gsap.set($(this).get(0), { transformOrigin: tOrig }); }
+  });
+
+  gsap.set('g.surprise-gift .confetti', { opacity: 0 });
+  $('g.surprise-gift .confetti rect').each(function(i, confetto){
+    var randX = (Math.random()*6)*100;
+    var xPos = randX + 50;
+    var dataAngle = (randX/15) - 20;
+    gsap.set(confetto, { xPercent: xPos, attr:{'data-angle':dataAngle,'data-x':xPos}, rotation:Math.random()*180, scale:(Math.random()*0.5)+0.5 });
+    gsap.to(confetto, { scaleX:0.2, rotation:Math.random()*360, duration:((Math.random()*10)/10)+0.25, repeat:-1, yoyo:true, ease:'sine.inOut' });
+  });
+
+  let surpriseTL = gsap.timeline({ repeat:-1, repeatDelay:2, delay:0.5 });
+  CustomWiggle.create('giftShake',{ wiggles:60, timingEase:'expo.out' });
+
+  surpriseTL.to('g.surprise-gift',{ rotation:2.5, duration:2, ease:'giftShake', onStart:function(){ $('.bg').removeClass('gift-open'); } });
+  surpriseTL.to('g.surprise-gift .lid',{ yPercent:-70, rotation:-5, duration:0.25, delay:-0.15, ease:'back.out(4)', onStart:function(){ 
+    $('.bg').addClass('gift-open'); 
+    gsap.to('#popup-card',{scale:1, rotationY:15, duration:0.8, ease:'back.out(2)'});
+  }});
+  surpriseTL.to('g.surprise-gift .lid-cast-shadow',{ scaleY:2, opacity:0, duration:0.25, delay:-0.4, ease:'expo.in' });
+  surpriseTL.set('g.surprise-gift .confetti rect',{ opacity:1 }, '<0.15');
+  surpriseTL.set('g.surprise-gift .confetti',{ opacity:1, onComplete:sprinkleConfetti }, '<0');
+  surpriseTL.to('g.surprise-gift .lid',{ yPercent:0, rotation:0, duration:0.5, delay:1, ease:'bounce.out' });
+  surpriseTL.to('g.surprise-gift .lid-cast-shadow',{ scaleY:1, opacity:1, duration:0.5, delay:-0.5, ease:'bounce.out' });
+
+  function sprinkleConfetti(){
+    $('g.surprise-gift .confetti rect').each(function(i, confetto){
+      var peakY = (Math.random()*30)+20;
+      var upTime = ((Math.random()*10)/10)+0.1;
+      var downTime = (Math.random()*1)+0.5;
+      var dataAngle = $(confetto).attr('data-angle');
+      var confettoTL = gsap.timeline();
+      confettoTL.to(confetto,{ x:'+='+dataAngle, y:-peakY, duration:upTime, ease:'expo.out' });
+      confettoTL.to(confetto,{ y:60, opacity:1, duration:downTime, ease:'linear', onComplete:function(){ gsap.set(this.targets()[0], { x:0, y:0, opacity:0 }); } });
+    });
+  }
+});
+</script>
+</body>
+</html>
